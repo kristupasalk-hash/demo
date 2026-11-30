@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Butas B4-02 – pavyzdys EIKA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--ink:#221d19;--mut:#6f665e;--line:#ddd5cb;--br:#8a6a4f;--dk:#1c1815}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;padding:18px 0;transition:background .3s,color .3s;color:#fff}
+nav.solid{background:rgba(244,241,236,.92);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Fraunces,serif;font-size:22px;text-decoration:none}.logo small{font:400 12px Inter;opacity:.75;margin-left:8px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--br);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+/* film */
+.film{position:relative;height:760vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dk)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 50%,rgba(0,0,0,.55));pointer-events:none;transition:opacity .4s}
+.stage.light .shade{opacity:0}
+.cap{position:absolute;left:0;right:0;bottom:12vh;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap.dk{color:var(--ink)}
+.cap .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.cap h1{font-size:clamp(40px,7vw,88px);line-height:1;margin:10px 0 14px}
+.cap h2{font-size:clamp(30px,4.6vw,56px);line-height:1.05;margin:8px 0 10px;max-width:14ch}
+.cap p{max-width:44ch;margin:0;font-size:17px;opacity:.92}
+.cue{margin-top:22px;font-size:14px;display:flex;gap:10px;align-items:center}
+.cue i{width:1px;height:32px;background:linear-gradient(#fff,transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#ld{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.15)}#ld i{display:block;height:100%;width:calc(var(--r,0)*100%);background:#c9a27e;transition:width .2s}#ld.done{opacity:0;transition:opacity .6s}
+.chap{position:absolute;left:0;right:0;bottom:28px;z-index:4}
+.chap .wrap{display:flex;gap:14px}
+.chap button{all:unset;cursor:pointer;flex:1;color:#fff;font-size:13px;opacity:.75}
+.chap button.on{opacity:1}
+.chap button span{display:block;height:2px;background:rgba(255,255,255,.3);margin-bottom:8px;overflow:hidden}
+.chap button i{display:block;height:100%;width:0;background:#fff}
+.stage.light .chap button{color:var(--ink)}.stage.light .chap button span{background:rgba(0,0,0,.15)}.stage.light .chap button i{background:var(--ink)}
+/* sections */
+section.blk{padding:110px 0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--br)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.facts div{background:var(--bg);padding:26px 22px}.facts b{display:block;font:300 38px/1 Fraunces,serif;margin-bottom:8px}.facts span{color:var(--mut);font-size:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:end}
+.intro h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin-top:12px}
+.intro p{color:var(--mut);margin:0}
+/* plan */
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;margin-top:44px;align-items:start}
+.pbox{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px}
+.pbox img{width:100%;height:auto;display:block}
+.pbox svg{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
+.room{fill:rgba(138,106,79,0);stroke:none;cursor:pointer;transition:fill .25s}
+.room:hover,.room.on{fill:rgba(138,106,79,.22)}
+.lab{font:500 44px Inter;fill:var(--ink);pointer-events:none;text-anchor:middle}
+.lab tspan.s{font-weight:400;font-size:34px;fill:var(--mut)}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px;background:#fff}
+.tog button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-size:14px;color:var(--mut)}
+.tog button.on{background:var(--ink);color:#fff}
+.v3d{display:none}.show3d .v3d{display:block}.show3d .v2d{display:none}
+.rooms{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rooms li{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .2s,color .2s}
+.rooms li:hover,.rooms li.on{padding-left:12px;color:var(--br)}
+.rooms li b{font-weight:500}.rooms .tot{cursor:default;font-weight:500}.rooms .tot:hover{padding-left:4px;color:inherit}
+.prev{margin-top:22px;aspect-ratio:16/10;background:#e9e3da center/cover no-repeat;border-radius:4px;position:relative;overflow:hidden}
+.prev span{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.9);padding:5px 11px;border-radius:999px;font-size:13px}
+.floors{position:relative;aspect-ratio:2000/1124;border-radius:4px;overflow:hidden;background:#e9e3da}.floors img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.floors img.on{opacity:1}
+/* view */
+.view{position:relative;height:88vh;min-height:520px;background:url(kiemas.webp) 62% 60%/cover;color:#fff;display:flex;align-items:flex-end}
+.view:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.view .wrap{position:relative;padding-bottom:70px;width:100%}
+.view h2{font-size:clamp(34px,5vw,64px);line-height:1.05;max-width:16ch;margin:10px 0 14px}
+.view p{max-width:46ch;margin:0;opacity:.92}
+.view .eyebrow{color:#e8cdb2}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pts span{border:1px solid rgba(255,255,255,.5);padding:6px 13px;border-radius:999px;font-size:13px}
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.cta h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin:12px 0 16px}
+.cta p{color:var(--mut);margin:0}
+form{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px;display:grid;gap:14px}
+label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+input,select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--br);outline-offset:1px}
+.ok{display:none;padding:14px;background:#eef3ea;border-radius:4px;font-size:14px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+nav .sm{display:none}@media(max-width:820px){nav .lg{display:none}nav .sm{display:inline}.logo small{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.intro,.plan,.cta{grid-template-columns:minmax(0,1fr);gap:30px}.film{height:660vh}.chap button{font-size:11px}section.blk{padding:80px 0}.lab{font-size:56px}.lab tspan.s{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.cap,.cue i{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">B4-02<small>Pavyzdys EIKA</small></a><a class="btn" href="#apziura"><span class="lg">Registruotis apžiūrai</span><span class="sm">Apžiūra</span></a></div></nav>
+
+<section class="film" id="top" aria-label="Kelionė į butą B4-02">
+<div class="stage" id="stage">
+<canvas id="cv"></canvas><div class="shade"></div>
+<div class="cap on" data-a="0" data-b=".11"><div class="wrap"><span class="k">Butas B4-02 · 48,32 m²</span><h1>Namai virš žalio kiemo</h1><p>Dviejų kambarių butas su 10 m² balkonu, atsuktu į uždarą vidinį kiemą.</p><div class="cue"><i></i><span id="cuet">Kraunama…</span></div></div></div>
+<div class="cap" data-a=".22" data-b=".36"><div class="wrap"><span class="k">Kiemas</span><h2>Kiemas be automobilių</h2><p>Žaidimų aikštelė, amfiteatras ir takai tarp želdynų.</p></div></div>
+<div class="cap dk" data-a=".44" data-b=".56"><div class="wrap"><span class="k">Išplanavimas</span><h2>Kiekvienas metras dirba</h2><p>Svetainė su virtuve, atskiras miegamasis, vonia ir holas su spintomis.</p></div></div>
+<div class="cap" data-a=".64" data-b=".77"><div class="wrap"><span class="k">Svetainė · 19,78 m²</span><h2>Šviesa iš dviejų pusių</h2><p>Langai į dvi puses, o iš svetainės išeinama tiesiai į balkoną.</p></div></div>
+<div class="cap" data-a=".84" data-b="1.01"><div class="wrap"><span class="k">Vaizdas pro langą</span><h2>Ryto kava virš sodo</h2><p>Iš balkono matosi vidinis kiemas ir už jo esantis miškelis.</p></div></div>
+<div class="chap" id="chap"><div class="wrap">
+<button data-p="0"><span><i></i></span>Kompleksas</button><button data-p=".18"><span><i></i></span>Kiemas</button><button data-p=".4"><span><i></i></span>Planas</button><button data-p=".6"><span><i></i></span>Svetainė</button><button data-p=".8"><span><i></i></span>Vaizdas</button>
+</div></div>
+<div id="ld"><i></i></div>
+</div>
+</section>
+
+<section class="blk"><div class="wrap">
+<div class="intro"><div><span class="eyebrow">Butas B4-02</span><h2>Viskas, ką norisi žinoti prieš apžiūrą</h2></div><p>Pirkėjas pamato butą, kiemą ir vaizdą pro langą dar neatvykęs. Planas interaktyvus: palieskite kambarį ir pamatysite jo plotą bei vizualizaciją.</p></div>
+<div class="facts"><div><b>48,32</b><span>m² bendras plotas</span></div><div><b>2</b><span>kambariai</span></div><div><b>10</b><span>m² balkonas</span></div><div><b>B4</b><span>korpusas · butas 02</span></div></div>
+</div></section>
+
+<section class="blk" id="aukstai" style="padding-top:0"><div class="wrap">
+<div class="intro"><div><span class="eyebrow">Kompleksas iš viršaus</span><h2>Pasirinkite aukštą</h2></div><p>Kiekviename vaizde nupjautas vis kitas aukštas: matosi butų išplanavimai, terasos ir bendras vidinis kiemas.</p></div>
+<div class="tog fl" role="tablist" style="margin-top:34px"><button class="on" data-f="0">Pirmas aukštas</button><button data-f="1">Tarpinis aukštas</button><button data-f="2">Viršutinis aukštas</button></div>
+<div class="floors"><img src="a1.webp" alt="Kompleksas: pirmo aukšto pjūvis" class="on" loading="lazy"><img src="a2.webp" alt="Kompleksas: tarpinio aukšto pjūvis" loading="lazy"><img src="a3.webp" alt="Kompleksas: viršutinio aukšto pjūvis" loading="lazy"></div>
+</div></section>
+
+<section class="blk" id="planas" style="padding-top:0"><div class="wrap">
+<span class="eyebrow">Interaktyvus planas</span>
+<div class="plan" id="planWrap">
+<div>
+<div class="tog" role="tablist"><button class="on" data-v="2d">2D planas</button><button data-v="3d">3D planas</button></div>
+<div class="pbox v2d">
+<img src="plan2d.webp" alt="Buto B4-02 planas" width="1938" height="1890">
+<svg viewBox="0 0 1938 1890" aria-hidden="true">
+<polygon class="room" data-r="balk" points="70,64 1368,64 1368,340 70,340"/>
+<polygon class="room" data-r="svet" points="180,440 800,440 800,1495 180,1495"/>
+<polygon class="room" data-r="mieg" points="805,440 1318,440 1318,1140 805,1140"/>
+<polygon class="room" data-r="von" points="1330,440 1668,440 1668,1140 1330,1140"/>
+<polygon class="room" data-r="hol" points="800,1150 1668,1150 1668,1820 1340,1820 1340,1495 800,1495"/>
+<text class="lab" x="719" y="215">Balkonas <tspan class="s" x="719" dy="48">10 m²</tspan></text>
+<text class="lab" x="420" y="900">Svetainė <tspan class="s" x="420" dy="48">19,78 m²</tspan></text>
+<text class="lab" x="1060" y="690">Miegamasis <tspan class="s" x="1060" dy="48">10,36 m²</tspan></text>
+<text class="lab" x="1500" y="870">Vonia <tspan class="s" x="1500" dy="48">6,47 m²</tspan></text>
+<text class="lab" x="1060" y="1300">Holas <tspan class="s" x="1060" dy="48">11,71 m²</tspan></text>
+</svg>
+</div>
+<div class="pbox v3d"><img src="plan3d.webp" alt="Buto B4-02 3D planas" width="2000" height="1500"></div>
+</div>
+<div>
+<h3 style="font-size:32px;margin-bottom:18px">Butas B4-02</h3>
+<ul class="rooms" id="rooms">
+<li data-r="svet"><span>Virtuvė, valgomasis, svetainė</span><b>19,78 m²</b></li>
+<li data-r="mieg"><span>Miegamasis</span><b>10,36 m²</b></li>
+<li data-r="von"><span>Sanitarinis mazgas</span><b>6,47 m²</b></li>
+<li data-r="hol"><span>Holas</span><b>11,71 m²</b></li>
+<li data-r="balk"><span>Balkonas</span><b>10 m²</b></li>
+<li class="tot"><span>Iš viso (be balkono)</span><b>48,32 m²</b></li>
+</ul>
+<div class="prev" id="prev" style="background-image:url(svetaine.webp)"><span id="prevt">Svetainė</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="view" aria-label="Vaizdas pro langą"><div class="wrap">
+<span class="eyebrow">Vaizdas pro langą</span>
+<h2>Kiekvieną rytą – žalias kiemas</h2>
+<p>Balkonas atsuktas į uždarą vidinį kiemą. Triukšmas lieka gatvėje, o pro langą matosi medžiai.</p>
+<div class="pts"><span>Vaikų žaidimų aikštelė</span><span>Lauko amfiteatras</span><span>Pėsčiųjų takai</span><span>Miškelis už kiemo</span></div>
+</div></section>
+
+<section class="blk" id="apziura"><div class="wrap cta">
+<div><span class="eyebrow">Apžiūra</span><h2>Užsukite pamatyti gyvai</h2><p>Palikite kontaktą, ir pardavimų vadovas susisieks dėl patogaus apžiūros laiko.</p></div>
+<form id="f" novalidate>
+<label>Vardas<input name="n" required autocomplete="name"></label>
+<label>Telefonas<input name="t" required type="tel" autocomplete="tel"></label>
+<label>Dominantis butas<select><option>B4-02 · 2 kambariai · 48,32 m²</option><option>Kitas 2 kambarių butas</option><option>3 kambarių butas</option></select></label>
+<button class="btn" type="submit">Registruotis apžiūrai</button>
+<div class="ok" id="ok" role="status">Ačiū! Tai demonstracinis puslapis, todėl užklausa niekur neišsiųsta.</div>
+</form>
+</div></section>
+
+<footer><div class="wrap">Pavyzdys parengtas UAB „EIKA Group“. Vizualizacijos ir planai – EIKA. Puslapis demonstracinis, kainos ir laisvumas nerodomi.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+try{history.scrollRestoration='manual'}catch(e){}
+if(!location.hash)scrollTo(0,0);
+/* film */
+const cv=$('cv'),cx=cv.getContext('2d'),film=document.querySelector('.film'),stage=$('stage');
+const WIDE=innerWidth>innerHeight;
+const SEG=[
+ {k:'a3',a:0,b:.18,z:[1.0,1.9],x:[0,.02],y:[0,.03]},
+ {k:'kiemas',a:.18,b:.4,z:[1.0,1.16],x:[0,-.06],y:[0,-.02]},
+ {k:'plan3d',a:.4,b:.6,fit:'contain',bg:'#fff',z:WIDE?[.8,.94]:[1.1,1.22],x:[WIDE?.17:0,WIDE?.17:0],y:[WIDE?-.02:-.1,WIDE?-.04:-.12]},
+ {k:'svetaine',a:.6,b:.8,z:[1.02,1.16],x:[0,-.05],y:[0,0]},
+ {k:'kiemas',a:.8,b:1,z:[1.45,1.6],x:[-.1,-.14],y:[.06,.03]}];
+const FADE=.04,ims={};let nd=0,p=0,raf=0;
+const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+['a3','kiemas','plan3d','svetaine'].forEach(k=>{const im=new Image();im.decoding='async';const done=()=>{im.ok=true;nd++;$('ld').style.setProperty('--r',nd/4);if(nd===4){$('ld').classList.add('done');$('cuet').textContent='Skrolinkite žemyn'}req()};im.onload=()=>im.decode?im.decode().then(done,done):done();im.src=k+'.webp';ims[k]=im});
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const paint=(s,t,a)=>{const im=ims[s.k];if(!im||!im.ok)return;const e=ease(t),W=cv.width,H=cv.height;
+ const base=s.fit==='contain'?Math.min(W/im.naturalWidth,H/im.naturalHeight):Math.max(W/im.naturalWidth,H/im.naturalHeight);
+ const sc=base*(s.z[0]+(s.z[1]-s.z[0])*e),w=im.naturalWidth*sc,h=im.naturalHeight*sc;
+ const ox=(s.x[0]+(s.x[1]-s.x[0])*e)*w,oy=(s.y[0]+(s.y[1]-s.y[0])*e)*h;
+ cx.globalAlpha=a;if(s.bg){cx.fillStyle=s.bg;cx.fillRect(0,0,W,H)}cx.drawImage(im,(W-w)/2+ox,(H-h)/2+oy,w,h);cx.globalAlpha=1};
+const draw=()=>{cx.imageSmoothingQuality='high';cx.fillStyle='#1c1815';cx.fillRect(0,0,cv.width,cv.height);
+ let i=SEG.findIndex(s=>p>=s.a&&p<s.b);if(i<0)i=SEG.length-1;const s=SEG[i];
+ paint(s,Math.min(1,(p-s.a)/(s.b-s.a)),1);
+ if(i<SEG.length-1&&p>s.b-FADE)paint(SEG[i+1],0,(p-(s.b-FADE))/FADE);
+ stage.classList.toggle('light',s.k==='plan3d'&&p>s.a+.02&&p<s.b-.02);$('nav').classList.toggle('solid',stage.classList.contains('light')||scrollY>film.offsetHeight-innerHeight-10)};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw()};
+const caps=[...document.querySelectorAll('.cap')],chb=[...document.querySelectorAll('#chap button')];
+const onScroll=()=>{const tot=film.offsetHeight-innerHeight;p=Math.min(1,Math.max(0,-film.getBoundingClientRect().top/tot));req();
+ caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+ chb.forEach((b,i)=>{const a=+b.dataset.p,z=i<chb.length-1?+chb[i+1].dataset.p:1.001;b.querySelector('i').style.width=Math.min(1,Math.max(0,(p-a)/(z-a)))*100+'%';b.classList.toggle('on',p>=a&&p<z)});
+ const past=scrollY>film.offsetHeight-innerHeight-10;$('nav').classList.toggle('solid',past||stage.classList.contains('light'))};
+addEventListener('scroll',onScroll,{passive:true});
+new ResizeObserver(size).observe(cv);size();onScroll();
+$('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const tot=film.offsetHeight-innerHeight;scrollTo({top:film.offsetTop+tot*(+b.dataset.p+.02),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+/* plan */
+const R={svet:['Svetainė','svetaine.webp','50% 50%'],mieg:['Miegamasis','plan3d.webp','52% 40%'],von:['Sanitarinis mazgas','plan3d.webp','72% 40%'],hol:['Holas','plan3d.webp','70% 75%'],balk:['Vaizdas iš balkono','kiemas.webp','60% 60%']};
+const prev=$('prev'),prevt=$('prevt');
+const sel=r=>{document.querySelectorAll('[data-r]').forEach(el=>el.classList.toggle('on',el.dataset.r===r));const v=R[r];prev.style.backgroundImage=`url(${v[1]})`;prev.style.backgroundPosition=v[2];prev.style.backgroundSize=v[1]==='plan3d.webp'?'190%':'cover';prev.style.backgroundColor=v[1]==='plan3d.webp'?'#fff':'';prevt.textContent=v[0]};
+document.querySelectorAll('.room,#rooms li[data-r]').forEach(el=>{el.addEventListener('click',()=>sel(el.dataset.r));el.addEventListener('mouseenter',()=>sel(el.dataset.r))});
+sel('svet');
+document.querySelectorAll('#planWrap .tog button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#planWrap .tog button').forEach(x=>x.classList.toggle('on',x===b));$('planWrap').classList.toggle('show3d',b.dataset.v==='3d')}));
+/* floors */
+document.querySelectorAll('.fl button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.floors img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.f))}));
+/* form */
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.t.value.trim()){(f.n.value.trim()?f.t:f.n).focus();return}$('ok').style.display='block'});
+</script>
+</body>
+</html>
