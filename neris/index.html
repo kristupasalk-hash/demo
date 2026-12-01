@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neris Residences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and expensive: a private-sales residence site
+   IDEA the developer's film: scrolling is the camera, from the river through the terrace into the home
+   PICTURE full-screen scroll-driven flythrough, then the building photo with clickable floors
+   COLOUR graphite ground, warm white ink, one muted bronze accent; fixed night palette
+   TYPE Cormorant Garamond 500 + Inter 300/400
+   LAYOUT laptop: sticky full-bleed film with captions bottom-left; picker as photo + panel; phone: stacked */
+:root{color-scheme:dark;--bg:#0e0f10;--bg2:#151617;--ink:#ece8e1;--soft:#a39e95;--line:#2a2a2a;--br:#b39064;--br2:#d4b78c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7vw,96px)}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,128px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
+nav.solid{background:rgba(14,15,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;padding:18px max(5vw,16px);max-width:none}
+.logo{font:500 24px "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.02em}
+nav .links{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:#cfc9bf;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--br);background:var(--br);color:#14110d;font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--br2)}
+.btn.line{background:rgba(0,0,0,.2);color:var(--ink);border-color:rgba(236,232,225,.5)}
+.btn.line:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--br2);outline-offset:3px}
+
+.film{position:relative;height:760vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#1b1712}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.45),transparent 22%,transparent 50%,rgba(10,10,11,.82));pointer-events:none}
+.cap{position:absolute;left:max(5vw,16px);bottom:clamp(96px,14vh,140px);max-width:min(620px,86vw);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap .k{font-size:14px;color:var(--br2);margin-bottom:12px;display:block}
+.cap p{font-size:18px;color:#ddd7cd;margin-top:14px;max-width:44ch}
+.cap h2{font-size:clamp(40px,5.4vw,72px)}
+.cue{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:#cfc9bf}
+.cue i{width:1px;height:36px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.chap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.chap button{all:unset;cursor:pointer;font-size:14px;color:#cfc9bf;padding-top:12px;position:relative;min-height:32px}
+.chap button:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:rgba(255,255,255,.22)}
+.chap button i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--br2)}
+.chap button.on{color:var(--ink)}
+.load{position:absolute;right:max(5vw,16px);top:84px;font-size:13px;color:#cfc9bf;background:rgba(0,0,0,.35);padding:4px 10px}
+
+.pick{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:stretch}
+.photo{position:relative;overflow:hidden;background:#1b1712;aspect-ratio:16/9;width:100%;align-self:start}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.fl{cursor:pointer}
+.fl polygon{fill:rgba(212,183,140,0);stroke:rgba(255,255,255,0);stroke-width:2;transition:fill .2s,stroke .2s}
+.fl:hover polygon{fill:rgba(212,183,140,.18);stroke:rgba(255,255,255,.5)}
+.fl.on polygon{fill:rgba(212,183,140,.32);stroke:#f0dcb8}
+.tip{position:absolute;left:16px;top:16px;background:rgba(14,15,16,.78);padding:6px 12px;font-size:13px;color:#ddd7cd}
+.panel{background:var(--bg2);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:13px;color:var(--soft)}
+.floors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.floors button{min-height:44px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 15px Inter,sans-serif;cursor:pointer}
+.floors button:hover{border-color:var(--soft)}
+.floors button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.floors button.none{color:#5d5a55}
+.apts{display:grid;align-content:start;border-top:1px solid var(--line)}
+.apt{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:300 15px Inter,sans-serif;text-align:left;cursor:pointer;width:100%}
+.apt:hover,.apt.sel{background:rgba(179,144,100,.12)}
+.apt b{font:500 22px "Cormorant Garamond",serif}
+.apt span{color:var(--soft);font-size:14px}
+.apt em{font-style:normal;white-space:nowrap;text-align:right}
+.apt.so{opacity:.45}
+.apt .st{display:block;font-size:12px;color:var(--br2);font-style:normal}
+.detail{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px;margin-top:auto}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price{font:500 32px "Cormorant Garamond",serif;white-space:nowrap}
+.detail small{color:var(--soft);font-size:13px}
+
+.lead{font:400 clamp(26px,3vw,38px)/1.3 "Cormorant Garamond",serif;max-width:30ch}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.figs b{display:block;font:500 clamp(34px,4vw,48px) "Cormorant Garamond",serif;white-space:nowrap}
+.figs span{color:var(--soft);font-size:14px}
+.res{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.card svg{width:100%;height:auto;display:block}
+.card svg text{font:400 12px Inter,sans-serif;fill:var(--soft)}
+.card .row{border-top:1px solid var(--line);padding-top:12px}
+.card .row b{font:500 24px "Cormorant Garamond",serif;white-space:nowrap}
+.card p{color:var(--soft);font-size:15px}
+.am{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.list li{border-top:1px solid var(--line);padding:18px 0}
+.list b{display:block;font:500 22px "Cormorant Garamond",serif;margin-bottom:4px}
+.list span{color:var(--soft);font-size:15px}
+.loc{border-top:1px solid var(--line)}
+.dist{list-style:none;padding:0;margin:0}
+.dist li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.dist span{color:var(--soft);white-space:nowrap}
+.contact{background:#14120f;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.contact p{color:var(--soft);font-size:17px;margin-top:16px;max-width:42ch}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select{font:300 16px Inter,sans-serif;padding:12px 0;border:0;border-bottom:1px solid #4a4741;background:transparent;color:var(--ink);min-height:44px;border-radius:0}
+select option{background:#14120f}
+input:focus,select:focus{outline:0;border-bottom-color:var(--br2)}
+.ok{display:none;border:1px solid var(--br);padding:14px}
+.ok.show{display:block}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){.pick,.intro,.am,.two{grid-template-columns:minmax(0,1fr);gap:28px}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){nav .links{display:none}.list{grid-template-columns:minmax(0,1fr)}.chap{gap:8px}.chap button{font-size:13px}.film{height:640vh}.figs b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">Neris Residences</a><div class="links"><a href="#butai">Rezidencijos</a><a href="#patogumai">Patogumai</a><a href="#vieta">Vieta</a></div><a class="btn line" href="#apziura">Privati apžiūra</a></div></nav>
+
+<section class="film" id="top" aria-label="Įskridimas į rezidenciją">
+<div class="stage">
+<canvas id="cv"></canvas><div class="shade"></div>
+<span class="load" id="load">Kraunama…</span>
+<div class="cap on" data-a="0" data-b=".1"><h1>Gyvenimas virš Neries</h1><p>Septyni aukštai stiklo, šviesaus betono ir ąžuolo prie pat upės.</p><div class="cue"><i></i>Skrolinkite ir įeikite vidun</div></div>
+<div class="cap" data-a=".17" data-b=".29"><span class="k">Terasa</span><h2>Medinės lubos virš miesto</h2><p>Kiekviena rezidencija turi terasą upės pusėje, nuo 18 iki 62 m².</p></div>
+<div class="cap" data-a=".36" data-b=".49"><span class="k">Svetainė</span><h2>3,1 m lubos ir vakarinė saulė</h2><p>Ąžuolo parketas eglute, stiklas nuo grindų iki lubų ir šviesa, kuri keičiasi visą dieną.</p></div>
+<div class="cap" data-a=".58" data-b=".72"><span class="k">Virtuvė</span><h2>Travertinas, ąžuolas, žalvaris</h2><p>Natūralios medžiagos, kurias norisi liesti. Viskas jau įrengta.</p></div>
+<div class="cap" data-a=".86" data-b="1.01"><span class="k">Vaizdas</span><h2>Miestas jūsų lange</h2><p>Saulėlydis virš upės kiekvieną vakarą, iš kiekvienos rezidencijos.</p><a class="btn" href="#butai" style="margin-top:22px;pointer-events:auto">Pasirinkti rezidenciją</a></div>
+<div class="chap" id="chap"><button data-p="0"><i></i>Upė</button><button data-p=".2"><i></i>Terasa</button><button data-p=".34"><i></i>Svetainė</button><button data-p=".56"><i></i>Virtuvė</button><button data-p=".8"><i></i>Vaizdas</button></div>
+</div>
+</section>
+
+<section class="band" id="butai"><div class="wrap">
+<h2>Pasirinkite rezidenciją</h2><p style="color:var(--soft);margin-top:12px;max-width:52ch">Paspauskite aukštą ant pastato ir matysite visas jo rezidencijas su kainomis.</p>
+<div class="pick">
+<div class="photo"><img src="building.webp" alt="Neris Residences pastatas prie upės saulėlydžio metu"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" id="ov"></svg><span class="tip">Paspauskite aukštą</span></div>
+<aside class="panel" aria-live="polite">
+<div><span class="lbl">Aukštas</span><div class="floors" id="floors" style="margin-top:8px"></div></div>
+<div class="row"><h3 id="f-title">Aukštas</h3><span class="lbl" id="f-sub"></span></div>
+<div class="apts" id="apts"></div>
+<div class="detail" id="detail"></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap intro">
+<p class="lead">Vakarais saulė leidžiasi tiesiai jūsų svetainėje, o rytais upė po langais dar rūksta. Tokio vaizdo mieste daugiau nėra.</p>
+<div class="figs"><div><b>26</b><span>rezidencijos</span></div><div><b>2</b><span>penthausai</span></div><div><b>A++</b><span>energinė klasė</span></div></div>
+</div></section>
+
+<section class="band res" id="rezidencijos"><div class="wrap"><h2>Rezidencijų tipai</h2><div class="cards" id="cards"></div></div></section>
+
+<section class="band" id="patogumai"><div class="wrap am">
+<div><h2>Viskas jau pasirūpinta</h2><p style="color:var(--soft);margin-top:16px;max-width:36ch">Pastate dirba konsjeržas, o kasdieniai rūpesčiai lieka už durų.</p></div>
+<ul class="list">
+<li><b>Konsjeržas 24/7</b><span>Siuntiniai, valymas, svečių sutikimas.</span></li>
+<li><b>SPA ir baseinas</b><span>18 m baseinas, pirtis ir sporto salė gyventojams.</span></li>
+<li><b>Privatus liftas</b><span>Tiesiai į penthausus iš požeminio garažo.</span></li>
+<li><b>Natūralios medžiagos</b><span>Ąžuolo parketas, travertinas, žalvario detalės.</span></li>
+<li><b>Garažas</b><span>Dvi vietos rezidencijai, elektromobilių įkrovimas.</span></li>
+<li><b>Sodas prie upės</b><span>Apvalus vandens baseinas ir takas palei krantinę.</span></li>
+</ul>
+</div></section>
+
+<section class="band loc" id="vieta"><div class="wrap two">
+<div><h2>Žvėrynas, prie pat upės</h2><p style="color:var(--soft);margin-top:16px;max-width:40ch">Ramus, žalias rajonas, iš kurio pėsčiomis pasieksite senamiestį.</p></div>
+<ul class="dist"><li>Neries krantinė<span>1 min</span></li><li>Vingio parkas<span>7 min pėsčiomis</span></li><li>Katedros aikštė<span>18 min pėsčiomis</span></li><li>Tarptautinė mokykla<span>5 min automobiliu</span></li><li>Oro uostas<span>20 min automobiliu</span></li></ul>
+</div></section>
+
+<section class="band contact" id="apziura"><div class="wrap two">
+<div><h2>Privati apžiūra</h2><p>Parodysime pavyzdinę rezidenciją ir aptarsime individualų išplanavimą. Apžiūros vyksta tik iš anksto susitarus.</p><p style="color:var(--ink)">Pardavimų galerija: Upės g. 12, Vilnius<br>+370 600 00000</p></div>
+<form id="form" novalidate>
+<label for="f-name">Vardas, pavardė<input id="f-name" autocomplete="name"></label>
+<label for="f-phone">Telefonas<input id="f-phone" type="tel" autocomplete="tel"></label>
+<label for="f-apt">Rezidencija<select id="f-apt"></select></label>
+<label for="f-time">Patogus laikas<input id="f-time" placeholder="Pvz., šeštadienį po pietų"></label>
+<button class="btn" type="submit" style="justify-self:start">Užsakyti apžiūrą</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Neris Residences. Demo projektas: pavadinimas, rezidencijos ir kainos išgalvoti, vaizdai sukurti su AI.</span><span>Upės g. 12, Vilnius</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- film ---------- */
+try{history.scrollRestoration='manual'}catch(e){}
+if(!location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}
+const N=378,cv=$('cv'),cx=cv.getContext('2d'),imgs=new Array(N),film=document.querySelector('.film');
+let cur=-1,want=0,loaded=0;
+const src=i=>'f/'+String(i+1).padStart(3,'0')+'.webp';
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cur=-1;draw()};
+const near=i=>{for(let k=0;k<N;k++){if(imgs[i-k]&&imgs[i-k].ok)return imgs[i-k];if(imgs[i+k]&&imgs[i+k].ok)return imgs[i+k]}return null};
+const draw=()=>{const im=near(want);if(!im)return;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cur=want};
+const order=[];[8,4,2,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i)});
+let qi=0;const pump=()=>{if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;loaded++;if(Math.abs(i-want)<9)draw();$('load').textContent=loaded<N?`Kraunama ${Math.round(loaded/N*100)} %`:'';if(loaded>=N)$('load').style.display='none';pump()};im.onerror=pump;im.src=src(i);imgs[i]=im};
+for(let k=0;k<6;k++)pump();
+const caps=[...document.querySelectorAll('.cap')],chb=[...document.querySelectorAll('#chap button')];
+const prog=()=>{const r=film.getBoundingClientRect(),tot=film.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/tot))};
+const onScroll=()=>{const p=prog();want=Math.round(p*(N-1));if(want!==cur)requestAnimationFrame(draw);
+ caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+ chb.forEach((b,i)=>{const a=+b.dataset.p,z=i<chb.length-1?+chb[i+1].dataset.p:1;const f=Math.min(1,Math.max(0,(p-a)/(z-a)));b.querySelector('i').style.width=f*100+'%';b.classList.toggle('on',p>=a&&p<z+(i===chb.length-1?.01:0))});
+ $('nav').classList.toggle('solid',scrollY>film.offsetHeight-innerHeight-10)};
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(size);ro.observe(cv);size();onScroll();
+$('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const tot=film.offsetHeight-innerHeight;scrollTo({top:film.offsetTop+tot*(+b.dataset.p+.01),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* ---------- data ---------- */
+let sd=21;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const ST={av:'Laisva',re:'Rezervuota',so:'Parduota'};
+const AR={2:[56,64],3:[82,96],4:[118,132],5:[160,172]};
+const apts=[];
+for(let f=1;f<=7;f++){const n=f===7?2:4;for(let i=0;i<n;i++){
+ const rooms=f===7?5:[3,2,4,3][i];const [a,b]=AR[rooms];const area=Math.round(a+rnd()*(b-a));
+ const ppm=4400+f*160+(i<2||n===2?350:0)+rnd()*200;const r=rnd();const so=f<=3?.45:.25;
+ apts.push({id:`${f}.${i+1}`,f,i,n,rooms,area,price:Math.round(area*ppm/1000)*1000,st:r<so?'so':r<so+.15?'re':'av',terr:n===2?62:Math.round(18+rnd()*10),view:i<2||n===2?'Upė ir senamiestis':'Sodas ir parkas'});
+}}
+const eur=v=>new Intl.NumberFormat('lt-LT',{maximumFractionDigits:0}).format(v)+' €';
+
+/* ---------- picker ---------- */
+const L=[[140,200],[200,255],[255,308],[308,368],[368,428],[428,490],[490,560]].reverse();
+const Rr=[[172,215],[215,258],[258,300],[300,342],[342,385],[385,422],[422,470]].reverse();
+$('ov').innerHTML=L.map(([a,b],k)=>{const f=k+1,[c,d]=Rr[k];return `<g class="fl" data-f="${f}" tabindex="0" role="button" aria-label="${f} aukštas"><polygon points="134,${b} 476,${b} 476,${a} 134,${a}"/><polygon points="505,${d+(f===1?10:0)} 878,${d-8} 878,${c-8} 505,${c}"/></g>`}).join('');
+$('floors').innerHTML=[1,2,3,4,5,6,7].map(f=>{const c=apts.filter(a=>a.f===f&&a.st==='av').length;return `<button data-f="${f}" class="${c?'':'none'}" aria-pressed="false" aria-label="${f} aukštas, laisvų ${c}">${f}</button>`}).join('');
+$('f-apt').innerHTML='<option value="">Dar nesirinkau</option>'+apts.filter(a=>a.st!=='so').map(a=>`<option value="${a.id}">${a.id} · ${a.rooms} kamb. · ${a.area} m²</option>`).join('');
+const showApt=a=>{document.querySelectorAll('.apt').forEach(e=>e.classList.toggle('sel',e.dataset.id===a.id));const so=a.st==='so';
+ $('detail').innerHTML=`<div class="row"><span>Rezidencija ${a.id} · ${a.rooms} kamb.</span><span class="lbl">${ST[a.st]}</span></div><div class="row"><span class="price">${so?'Parduota':eur(a.price)}</span><small>${a.area} m² + ${a.terr} m² terasa</small></div><small>Vaizdas: ${a.view}${so?'':' · '+eur(a.price/a.area)+' už m²'}</small>${so?'':'<a class="btn" href="#apziura">Užsakyti privačią apžiūrą</a>'}`;
+ $('f-apt').value=so?'':a.id};
+const setFloor=f=>{document.querySelectorAll('#floors button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===f));document.querySelectorAll('.fl').forEach(g=>g.classList.toggle('on',+g.dataset.f===f));
+ const A=apts.filter(a=>a.f===f),c=A.filter(a=>a.st==='av').length;
+ $('f-title').textContent=f===7?'7 aukštas · Penthausai':`${f} aukštas`;$('f-sub').textContent=c?`laisvų ${c} iš ${A.length}`:'visos parduotos';
+ $('apts').innerHTML=A.map(a=>`<button class="apt ${a.st}" data-id="${a.id}"><b>${a.id}</b><span>${a.rooms} kamb. · ${a.area} m²<i class="st">${ST[a.st]}</i></span><em>${a.st==='so'?'–':eur(a.price)}</em></button>`).join('');
+ showApt(A.find(a=>a.st==='av')||A[0])};
+$('floors').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFloor(+b.dataset.f)});
+$('ov').addEventListener('click',e=>{const g=e.target.closest('.fl');if(g)setFloor(+g.dataset.f)});
+$('ov').addEventListener('keydown',e=>{const g=e.target.closest('.fl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setFloor(+g.dataset.f)}});
+$('apts').addEventListener('click',e=>{const b=e.target.closest('.apt');if(b)showApt(apts.find(a=>a.id===b.dataset.id))});
+setFloor(5);
+
+/* ---------- plans ---------- */
+const PL={2:[['Svetainė su virtuve',0,0,190,130,32],['Miegamasis',190,0,130,120,15],['Vonia',190,120,70,60,6],['Rūbinė',260,120,60,60,4],['Terasa',0,130,190,50,18]],
+3:[['Svetainė su virtuve',0,0,180,125,42],['Miegamasis',180,0,140,95,17],['Miegamasis',180,95,140,85,13],['Vonia',0,125,90,55,7],['Terasa',90,125,90,55,22]],
+5:[['Svetainė',0,0,170,110,58],['Virtuvė',170,0,80,110,18],['Šeimininkų',250,0,70,110,24],['Miegamasis',0,110,100,70,16],['Kabinetas',100,110,80,70,13],['Terasa',180,110,140,70,62]]};
+const plan=k=>`<svg viewBox="-4 -4 328 192" role="img" aria-label="Planas">${PL[k].map(([n,x,y,w,h,m])=>{const t=n==='Terasa';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${t?'rgba(179,144,100,.10)':'none'}" stroke="${t?'#7d6648':'#ece8e1'}" stroke-width="${t?1:2.2}" ${t?'stroke-dasharray="4 3"':''}/><text x="${x+10}" y="${y+22}">${w<100&&n.length>9?n.slice(0,8)+'.':n}</text><text x="${x+10}" y="${y+38}" style="fill:#ece8e1">${m} m²</text>`}).join('')}</svg>`;
+const types=[[2,'Dviejų kambarių','Atvira svetainė su virtuve, terasa į upę ir rūbinė.'],[3,'Trijų kambarių','Šeimai: du miegamieji, terasa ir vakarinė saulė svetainėje.'],[5,'Penthausas','Visas viršutinis aukštas dviem šeimoms, 62 m² terasa po medinėmis lubomis.']];
+$('cards').innerHTML=types.map(([k,t,d])=>{const A=apts.filter(a=>a.rooms===k),fr=A.filter(a=>a.st!=='so'),ar=A.map(a=>a.area);return `<article class="card"><h3>${t}</h3>${plan(k)}<p>${d}</p><div class="row"><span class="lbl">${Math.min(...ar)}–${Math.max(...ar)} m²</span><b>${fr.length?'nuo '+eur(Math.min(...fr.map(a=>a.price))):'Parduota'}</b></div></article>`}).join('');
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),p=$('f-phone').value.trim(),ok=$('ok');ok.classList.add('show');
+ ok.textContent=!n||p.length<6?'Įrašykite vardą ir telefono numerį.':`Ačiū, ${n}. Pardavimų vadovas susisieks per vieną darbo dieną${$('f-apt').value?' dėl rezidencijos '+$('f-apt').value:''}. (Demo: užklausa niekur nesiunčiama.)`});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šilas – namai prie ežero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet and warm: a forest lake retreat that sells nights
+   IDEA arriving at dusk: scrolling is the walk from the pines into the house, then the booking ledger
+   PICTURE full-screen scroll film (drone clip, then slow camera moves through rooms), then a live calendar
+   COLOUR pine-black ground, warm paper ink, one ember accent from the fire; fixed night palette
+   TYPE DM Serif Display + Inter
+   LAYOUT laptop: sticky film with captions bottom-left; booking = calendar left, summary right; phone: stacked */
+:root{color-scheme:dark;--bg:#0d1210;--bg2:#141b17;--ink:#f1ebe1;--soft:#a8afa7;--line:#26302a;--em:#ef8a3c;--em2:#f6a765}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(48px,7vw,96px)}
+h2{font-size:clamp(34px,4.2vw,54px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
+nav.solid{background:rgba(13,18,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:16px max(5vw,16px);max-width:none}
+.logo{font:400 26px "DM Serif Display",serif;text-decoration:none}
+.logo small{font:400 13px Inter,sans-serif;color:#cfd3cc;margin-left:8px}
+nav .links{display:flex;gap:24px;margin-left:auto}
+nav .links a{text-decoration:none;color:#d7dbd4;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--em);color:#1d1006;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--em2)}
+.btn.ghost{background:rgba(0,0,0,.25);color:var(--ink);border:1px solid rgba(241,235,225,.45)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--em2);outline-offset:3px}
+
+.film{position:relative;height:720vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#1a1410}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,9,.5),transparent 22%,transparent 48%,rgba(8,10,9,.85));pointer-events:none}
+.cap{position:absolute;left:max(5vw,16px);bottom:clamp(100px,15vh,150px);max-width:min(600px,88vw);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap .k{display:block;font-size:14px;color:var(--em2);margin-bottom:10px}
+.cap h2{font-size:clamp(40px,5.4vw,70px)}
+.cap p{font-size:18px;color:#e2ddd3;margin-top:12px;max-width:42ch}
+.cap .btn{pointer-events:auto;margin-top:20px}
+.cue{margin-top:20px;font-size:14px;color:#d7dbd4;display:flex;gap:10px;align-items:center}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.chap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.chap button{all:unset;cursor:pointer;font-size:13px;color:#d7dbd4;padding-top:12px;position:relative;min-height:30px}
+.chap button:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:rgba(255,255,255,.22)}
+.chap button i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--em2)}
+.chap button.on{color:var(--ink)}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:24px;margin-top:36px}
+.facts b{display:block;font:400 clamp(30px,3.6vw,44px) "DM Serif Display",serif}
+.facts span{color:var(--soft);font-size:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.intro p{color:var(--soft);font-size:18px;max-width:46ch}
+
+.book{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mhead h3{font-size:22px}
+.navb{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:18px}
+.navb:disabled{opacity:.3;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.days .h{font-size:12px;color:var(--soft);text-align:center;padding:4px 0}
+.d{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:15px;line-height:1.1}
+.d small{font-size:11px;color:var(--soft);margin-top:2px}
+.d:hover{background:rgba(255,255,255,.07)}
+.d.x{color:#4a524c;text-decoration:line-through;cursor:not-allowed;background:none}
+.d.x small{visibility:hidden}
+.d.past{color:#3c433e;cursor:default;background:none}
+.d.past small{visibility:hidden}
+.d.in{background:rgba(239,138,60,.18);border-radius:0}
+.d.s,.d.e{background:var(--em);color:#1d1006}
+.d.s small,.d.e small{color:#3d2410}
+.d.s{border-radius:10px 0 0 10px}.d.e{border-radius:0 10px 10px 0}.d.s.e{border-radius:10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:14px}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px;position:sticky;top:90px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row span:last-child{white-space:nowrap}
+.lbl{color:var(--soft);font-size:14px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{all:unset;cursor:pointer;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px}
+.stepper b{min-width:20px;text-align:center;font-weight:500}
+.ex{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;justify-content:space-between}
+.ex input{width:20px;height:20px;accent-color:var(--em)}
+.ex span{display:flex;align-items:center;gap:10px}
+.tot{border-top:1px solid var(--line);padding-top:14px}
+.tot .big{font:400 34px "DM Serif Display",serif}
+.lines{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+input.t{font:300 16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:44px}
+input.t:focus{outline:0;border-color:var(--em)}
+.ok{border:1px solid var(--em);border-radius:12px;padding:14px;display:none}
+.ok.show{display:block}
+
+.am{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.am div{border-top:1px solid var(--line);padding:18px 0}
+.am b{display:block;font:400 22px "DM Serif Display",serif;margin-bottom:4px}
+.am span{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.dist{list-style:none;padding:0;margin:0}
+.dist li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dist span{color:var(--soft);white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--em2)}
+details[open] summary:after{content:"–"}
+details p{color:var(--soft);margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){.bgrid,.intro,.two{grid-template-columns:minmax(0,1fr);gap:28px}.sum{position:static}.am{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ld{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);z-index:5;transition:opacity .6s}#ld i{display:block;height:100%;width:calc(var(--r,0)*100%);background:var(--em);transition:width .2s}#ld.done{opacity:0}.cue .c2{display:none}body.ready .cue .c1{display:none}body.ready .cue .c2{display:inline}
+@media(max-width:720px){nav .links{display:none}.cal{grid-template-columns:minmax(0,1fr)}.cal .m2{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.am{grid-template-columns:minmax(0,1fr)}.film{height:600vh}.chap button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">Šilas<small>namai prie ežero</small></a><div class="links"><a href="#rezervacija">Kainos</a><a href="#patogumai">Patogumai</a><a href="#vieta">Vieta</a></div><a class="btn" href="#rezervacija">Rezervuoti</a></div></nav>
+
+<section class="film" id="top" aria-label="Kelionė po namus">
+<div class="stage">
+<canvas id="cv"></canvas><div class="shade"></div><div id="ld" aria-hidden="true"><i></i></div>
+<div class="cap on" data-a="0" data-b=".1"><h1>Namai tarp pušų prie ežero</h1><p>Vienas namas, viena pirtis ir visas krantas tik jums. Valanda kelio nuo Vilniaus.</p><div class="cue"><i></i><span class="c1">Kraunama…</span><span class="c2">Skrolinkite ir užeikite</span></div></div>
+<div class="cap" data-a=".19" data-b=".32"><span class="k">Atvykimas</span><h2>Atvažiuokite prieš saulėlydį</h2><p>Terasa atsukta į vakarus, tad saulė leidžiasi tiesiai virš vandens.</p></div>
+<div class="cap" data-a=".38" data-b=".5"><span class="k">Svetainė</span><h2>Židinys ir ežeras už stiklo</h2><p>Malkos jau sukrautos. Jums lieka tik uždegti ugnį.</p></div>
+<div class="cap" data-a=".55" data-b=".67"><span class="k">Miegamasis</span><h2>Pabuskite tarp pušų</h2><p>Lininė patalynė, medinės sienos ir didelis langas be užuolaidų.</p></div>
+<div class="cap" data-a=".71" data-b=".83"><span class="k">Pirtis</span><h2>Pirtis ir kubilas ant kranto</h2><p>Iškūrename prieš jums atvykstant. Iš kubilo matosi visas ežeras.</p></div>
+<div class="cap" data-a=".88" data-b="1.01"><span class="k">Terasa</span><h2>Vakaras prie ugnies</h2><p>Gultai, ugniakuras ir tyla, kurios mieste nebūna.</p><a class="btn" href="#rezervacija">Pasirinkti datas</a></div>
+<div class="chap" id="chap"><button data-p="0"><i></i>Atvykimas</button><button data-p=".34"><i></i>Namai</button><button data-p=".52"><i></i>Miegamasis</button><button data-p=".68"><i></i>Pirtis</button><button data-p=".84"><i></i>Terasa</button></div>
+</div>
+</section>
+
+<section class="band"><div class="wrap">
+<div class="intro"><h2>Išsinuomojate ne kambarį, o visą krantą</h2><p>Šilas yra vienas namas 2 ha pušyne prie pat ežero. Jokių kaimynų, jokių kitų svečių. Tik jūs, ugnis ir vanduo.</p></div>
+<div class="facts"><div><b>6</b><span>svečiai</span></div><div><b>2</b><span>miegamieji</span></div><div><b>2 ha</b><span>pušyno tik jums</span></div><div><b>60 m</b><span>iki vandens</span></div></div>
+</div></section>
+
+<section class="band book" id="rezervacija"><div class="wrap">
+<h2>Pasirinkite datas</h2><p class="lbl" style="margin-top:10px;font-size:16px">Mažiausiai 2 naktys. Kaina rodoma po kiekviena data, už vieną naktį visam namui.</p>
+<div class="bgrid">
+<div>
+<div class="cal" id="cal"></div>
+<div class="legend"><span>Perbraukta: užimta</span><span>Penktadienio ir šeštadienio naktys brangesnės</span></div>
+</div>
+<aside class="sum" aria-live="polite">
+<div class="row"><span class="lbl">Atvykimas</span><span id="s-in">pasirinkite</span></div>
+<div class="row"><span class="lbl">Išvykimas</span><span id="s-out">–</span></div>
+<div class="row"><span class="lbl">Svečiai</span><span class="stepper"><button id="g-" aria-label="Mažiau svečių">−</button><b id="g">2</b><button id="g+" aria-label="Daugiau svečių">+</button></span></div>
+<div style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px">
+<label class="ex"><span><input type="checkbox" id="x-sauna" checked>Pirtis</span><span class="lbl">60 € / vakarą</span></label>
+<label class="ex"><span><input type="checkbox" id="x-tub">Kubilas</span><span class="lbl">70 € / vakarą</span></label>
+<label class="ex"><span><input type="checkbox" id="x-bf">Pusryčių krepšelis</span><span class="lbl">15 € / asm. / d.</span></label>
+</div>
+<div class="tot"><div class="row"><span class="lbl">Iš viso</span><span class="big" id="total">–</span></div><div class="lines" id="lines"></div></div>
+<button class="btn" id="go" disabled>Rezervuoti</button>
+<form id="form" hidden novalidate>
+<label class="f" for="f-n">Vardas<input class="t" id="f-n" autocomplete="name"></label>
+<label class="f" for="f-p">Telefonas<input class="t" id="f-p" type="tel" autocomplete="tel"></label>
+<label class="f" for="f-e">El. paštas<input class="t" id="f-e" type="email" autocomplete="email"></label>
+<button class="btn" type="submit">Patvirtinti rezervaciją</button>
+</form>
+<div class="ok" id="ok" role="status"></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band" id="patogumai"><div class="wrap">
+<h2>Viskas, ko reikia lėtam savaitgaliui</h2>
+<div class="am">
+<div><b>Malkinė pirtis</b><span>Iškūrename iki jūsų atvykimo, vantos ir rankšluosčiai vietoje.</span></div>
+<div><b>Kubilas su vaizdu</b><span>Šildomas malkomis, ant terasos krašto virš vandens.</span></div>
+<div><b>Lieptas ir valtis</b><span>Irklinė valtis ir SUP lentos įskaičiuotos į kainą.</span></div>
+<div><b>Pilnai įrengta virtuvė</b><span>Kavos aparatas, indai, prieskoniai ir griliaus įrankiai.</span></div>
+<div><b>Augintiniai laukiami</b><span>Su šunimi galima, prašome tik pranešti iš anksto.</span></div>
+<div><b>Atvykimas be raktų</b><span>Durų kodą atsiųsime žinute atvykimo dieną.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="vieta" style="border-top:1px solid var(--line)"><div class="wrap two">
+<div><h2>Valanda nuo Vilniaus, o atrodo toli</h2><p style="color:var(--soft);margin-top:14px;max-width:40ch">Paskutiniai du kilometrai yra miško keliu, todėl naktimis girdisi tik vanduo ir pušys.</p>
+<ul class="dist" style="margin-top:20px"><li>Vilnius<span>1 val. automobiliu</span></li><li>Artimiausia parduotuvė<span>12 min</span></li><li>Pažintinis takas<span>nuo vartų</span></li></ul></div>
+<div><h2 style="font-size:32px">Dažni klausimai</h2>
+<details><summary>Kada galima atvykti ir išvykti?</summary><p>Atvykimas nuo 15:00, išvykimas iki 12:00. Jei namas laisvas, vėlyvą išvykimą galima susitarti.</p></details>
+<details><summary>Ar reikia mokėti avansą?</summary><p>Datas užtikrina 30 % avansas, likusi suma mokama prieš atvykimą.</p></details>
+<details><summary>Ar galima su vaikais?</summary><p>Taip, turime vaikišką lovelę ir maitinimo kėdutę. Terasa aptverta.</p></details>
+<details><summary>Ar namas tinka žiemą?</summary><p>Taip, namas šildomas grindimis, o žiemą pirtis ir kubilas yra populiariausi.</p></details>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Šilas. Demo projektas: pavadinimas, kainos ir užimtumas išgalvoti, vaizdai sukurti su AI.</span><span>+370 600 00000 · labas@silas.lt</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+try{history.scrollRestoration='manual'}catch(e){}
+if(!location.hash)scrollTo(0,0);
+
+/* ---------- film ---------- */
+const NV=121,cv=$('cv'),cx=cv.getContext('2d'),film=document.querySelector('.film');
+const vid=new Array(NV),stills={};
+const SEG=[{k:'v',a:0,b:.34},{k:'living',a:.34,b:.52,z:[1.02,1.14],px:[.0,-.03]},{k:'bedroom',a:.52,b:.68,z:[1.03,1.15],px:[.02,-.02]},{k:'sauna',a:.68,b:.84,z:[1.14,1.03],px:[-.02,.02]},{k:'terrace',a:.84,b:1,z:[1.02,1.12],px:[-.03,.01]}];
+const FADE=.035;
+const load=(src,cb)=>{const im=new Image();im.decoding='async';const done=()=>{im.ok=true;cb&&cb()};im.onload=()=>{im.decode?im.decode().then(done,done):done()};im.onerror=()=>cb&&cb();im.src=src;return im};
+const DIR=innerWidth<900?'m/':'f/';const poster=load('exterior.webp',()=>req());
+let p=0,raf=0;
+const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+['living','bedroom','sauna','terrace'].forEach(k=>stills[k]=load(k+'.webp',req));
+const order=[];[8,4,2,1].forEach(s=>{for(let i=0;i<NV;i+=s)if(!order.includes(i))order.push(i)});
+let qi=0,nd=0;const bar=$('ld');const prog=()=>{nd++;const r=nd/NV;bar.style.setProperty('--r',r);if(r>=.55)document.body.classList.add('ready');if(nd>=NV)bar.classList.add('done')};
+const pump=()=>{if(qi>=order.length)return;const i=order[qi++];vid[i]=load(DIR+String(i+1).padStart(3,'0')+'.webp',()=>{prog();req();pump()})};
+for(let k=0;k<8;k++)pump();
+const nearV=i=>{for(let k=0;k<NV;k++){if(vid[i-k]&&vid[i-k].ok)return vid[i-k];if(vid[i+k]&&vid[i+k].ok)return vid[i+k]}return null};
+const cover=(im,s,ox,oy,a)=>{const W=cv.width,H=cv.height,b=Math.max(W/im.naturalWidth,H/im.naturalHeight)*s,w=im.naturalWidth*b,h=im.naturalHeight*b;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2+oy*H,w,h);cx.globalAlpha=1};
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const paint=(i,t,a)=>{const s=SEG[i];if(s.k==='v'){const im=nearV(Math.round(t*(NV-1)))||(poster.ok?poster:null);if(im)cover(im,1,0,0,a);return}
+ const im=stills[s.k];if(!im||!im.ok)return;const e=ease(t);cover(im,s.z[0]+(s.z[1]-s.z[0])*e,s.px[0]+(s.px[1]-s.px[0])*e,0,a)};
+const draw=()=>{cx.imageSmoothingQuality='high';cx.fillStyle='#1a1410';cx.fillRect(0,0,cv.width,cv.height);
+ let i=SEG.findIndex(s=>p>=s.a&&p<s.b);if(i<0)i=SEG.length-1;const s=SEG[i];const t=(p-s.a)/(s.b-s.a);
+ paint(i,Math.min(1,t),1);
+ if(i<SEG.length-1&&p>s.b-FADE){const f=(p-(s.b-FADE))/FADE;paint(i+1,0,f)}};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw()};
+const caps=[...document.querySelectorAll('.cap')],chb=[...document.querySelectorAll('#chap button')];
+const onScroll=()=>{const tot=film.offsetHeight-innerHeight;p=Math.min(1,Math.max(0,-film.getBoundingClientRect().top/tot));req();
+ caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+ chb.forEach((b,i)=>{const a=+b.dataset.p,z=i<chb.length-1?+chb[i+1].dataset.p:1.001;b.querySelector('i').style.width=Math.min(1,Math.max(0,(p-a)/(z-a)))*100+'%';b.classList.toggle('on',p>=a&&p<z)});
+ $('nav').classList.toggle('solid',scrollY>film.offsetHeight-innerHeight-10)};
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(size);ro.observe(cv);size();onScroll();
+$('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const tot=film.offsetHeight-innerHeight;scrollTo({top:film.offsetTop+tot*(+b.dataset.p+.01),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* ---------- booking ---------- */
+const MON=['Sausis','Vasaris','Kovas','Balandis','Gegužė','Birželis','Liepa','Rugpjūtis','Rugsėjis','Spalis','Lapkritis','Gruodis'];
+const today=new Date();today.setHours(0,0,0,0);
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const price=d=>{const w=d.getDay();return w===5||w===6?220:160};
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const booked=new Set();{const d=new Date(today);d.setDate(d.getDate()+2);for(let k=0;k<120;k++){if(rnd()<.16){const len=2+Math.floor(rnd()*3);for(let j=0;j<len;j++){booked.add(key(d));d.setDate(d.getDate()+1)}k+=len}d.setDate(d.getDate()+1)}}
+const startM=new Date(today.getFullYear(),today.getMonth()+(new Date(today.getFullYear(),today.getMonth()+1,0).getDate()-today.getDate()<10?1:0),1);let view=new Date(startM),cin=null,cout=null,guests=2;
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()].toLowerCase().slice(0,3)+'.';
+const eur=v=>new Intl.NumberFormat('lt-LT').format(v)+' €';
+const nights=()=>cin&&cout?Math.round((cout-cin)/864e5):0;
+const freeRange=(a,b)=>{const d=new Date(a);while(d<b){if(booked.has(key(d)))return false;d.setDate(d.getDate()+1)}return true};
+const month=(y,m,cls)=>{const first=new Date(y,m,1),off=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h=`<div class="${cls}"><div class="mhead">${cls==='m1'?'<button class="navb" id="prev" aria-label="Ankstesnis mėnuo">‹</button>':'<span></span>'}<h3>${MON[m]} ${y}</h3>${cls==='m2'||innerWidth<=720?'<button class="navb" id="next" aria-label="Kitas mėnuo">›</button>':'<span></span>'}</div><div class="days">`+['Pr','An','Tr','Kt','Pn','Št','Sk'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d),past=d<today,x=booked.has(k);let c='d';if(past)c+=' past';else if(x)c+=' x';
+  if(cin&&+d===+cin)c+=' s';if(cout&&+d===+cout)c+=' e';if(cin&&cout&&d>cin&&d<cout)c+=' in';
+  h+=`<button class="${c}" data-d="${k}" ${past||x?'disabled':''} aria-label="${i} ${MON[m]}${x?', užimta':''}">${i}<small>${price(d)}</small></button>`}
+ return h+'</div></div>'};
+const render=()=>{const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,1);$('cal').innerHTML=month(y,m,'m1')+month(n.getFullYear(),n.getMonth(),'m2');
+ const pr=$('prev');if(pr)pr.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);summary()};
+const summary=()=>{$('g').textContent=guests;$('s-in').textContent=cin?fmt(cin):'pasirinkite';$('s-out').textContent=cout?fmt(cout):(cin?'pasirinkite':'–');
+ const N=nights();if(!N){$('total').textContent='–';$('lines').innerHTML=cin?'<span>Dabar pasirinkite išvykimo dieną</span>':'';$('go').disabled=true;return}
+ let base=0;const d=new Date(cin);for(let i=0;i<N;i++){base+=price(d);d.setDate(d.getDate()+1)}
+ const nw=N%10===1&&N%100!==11?'naktis':(N%10>=2&&(N%100<10||N%100>=20)?'naktys':'naktų');const L=[[`${N} ${nw}`,base]];if($('x-sauna').checked)L.push([`Pirtis × ${N}`,60*N]);if($('x-tub').checked)L.push([`Kubilas × ${N}`,70*N]);if($('x-bf').checked)L.push([`Pusryčiai × ${guests} asm. × ${N} d.`,15*guests*N]);
+ const T=L.reduce((s,x)=>s+x[1],0);$('total').textContent=eur(T);$('lines').innerHTML=L.map(([a,b])=>`<div class="row"><span>${a}</span><span>${eur(b)}</span></div>`).join('')+`<div class="row"><span>Avansas 30 %</span><span>${eur(Math.round(T*.3))}</span></div>`;$('go').disabled=false};
+$('cal').addEventListener('click',e=>{if(e.target.closest('#prev')){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();return}if(e.target.closest('#next')){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();return}
+ const b=e.target.closest('.d');if(!b||b.disabled)return;const [y,m,dd]=b.dataset.d.split('-').map(Number),d=new Date(y,m-1,dd);
+ if(!cin||cout||d<=cin){cin=d;cout=null}else{const N=Math.round((d-cin)/864e5);if(N<2){cout=new Date(cin);cout.setDate(cout.getDate()+2)}else cout=d;if(!freeRange(cin,cout)){cin=d;cout=null}}
+ $('form').hidden=true;$('ok').classList.remove('show');render()});
+$('g-').addEventListener('click',()=>{guests=Math.max(1,guests-1);summary()});$('g+').addEventListener('click',()=>{guests=Math.min(6,guests+1);summary()});
+['x-sauna','x-tub','x-bf'].forEach(id=>$(id).addEventListener('change',summary));
+$('go').addEventListener('click',()=>{$('form').hidden=false;$('f-n').focus()});
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('f-n').value.trim(),ph=$('f-p').value.trim(),ok=$('ok');ok.classList.add('show');
+ if(!n||ph.length<6){ok.textContent='Įrašykite vardą ir telefono numerį.';return}
+ ok.textContent=`Ačiū, ${n}! ${fmt(cin)}–${fmt(cout)} datos laikinai rezervuotos. Avanso nuorodą atsiųsime per valandą. (Demo: rezervacija niekur nesiunčiama.)`;$('form').hidden=true});
+addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(render,150)});
+render();
+}
+</script>
+</body>
+</html>

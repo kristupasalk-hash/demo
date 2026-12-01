@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šiaurės namai – karkasiniai namai iki raktų</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--ink:#f1ede6;--mut:#a39b90;--line:#2c2a27;--wd:#c08a5a;--card:#1a1918}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:300;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;padding:18px 0;transition:background .3s}
+nav.solid{background:rgba(18,18,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font:500 20px 'Bricolage Grotesque',sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;background:var(--wd);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
+.links{display:flex;gap:28px}.links a{color:var(--mut);text-decoration:none;font-size:14px}.links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--wd);color:#141210;text-decoration:none;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #4a4640}
+/* film */
+.film{position:relative;height:700vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0c0c0c}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 50%,rgba(0,0,0,.7));pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:13vh;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--wd)}
+.cap h1{font-size:clamp(42px,7.4vw,96px);line-height:.98;margin:12px 0 16px;max-width:12ch}
+.cap h2{font-size:clamp(32px,5vw,62px);line-height:1.02;margin:10px 0 12px;max-width:13ch}
+.cap p{max-width:44ch;margin:0;color:#ddd6cc;font-size:17px}
+.cue{margin-top:22px;font-size:14px;color:#ddd6cc;display:flex;gap:10px;align-items:center}
+.cue i{width:1px;height:32px;background:linear-gradient(#fff,transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#ld{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12)}#ld i{display:block;height:100%;width:calc(var(--r,0)*100%);background:var(--wd);transition:width .2s}#ld.done{opacity:0;transition:opacity .6s}
+.stat{position:absolute;right:24px;top:50%;transform:translateY(-50%);text-align:right;opacity:0;transition:opacity .5s}
+.stat.on{opacity:1}.stat b{display:block;font:300 clamp(56px,8vw,110px)/1 'Bricolage Grotesque';color:var(--ink)}.stat span{color:var(--mut);font-size:14px}
+/* sections */
+section.blk{padding:120px 0}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--wd)}
+.h2{font-size:clamp(34px,4.6vw,58px);line-height:1.04;margin:12px 0 18px;max-width:16ch}
+.lead{color:var(--mut);max-width:52ch;margin:0}
+/* process */
+.proc{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.proc:before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.proc .bar{position:absolute;left:0;top:15px;height:2px;background:var(--wd);width:0;transition:width .15s linear}
+.step{position:relative;padding-top:46px;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step:before{content:"";position:absolute;top:8px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #4a4640;transition:.3s}
+.step.on:before{background:var(--wd);border-color:var(--wd)}
+.step small{color:var(--wd);font-size:13px;font-weight:500}
+.step h3{font-size:22px;margin:4px 0 6px}
+.step p{color:var(--mut);font-size:14px;margin:0}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;margin-top:50px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
+.row{margin-bottom:26px}.row:last-child{margin-bottom:0}
+.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}.lbl b{color:var(--ink);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--wd);height:28px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:10px 16px;border:1px solid #3a3733;border-radius:999px;font-size:14px;color:var(--mut);transition:.2s}
+.seg button.on{background:var(--ink);color:#141210;border-color:var(--ink)}
+.chk{display:flex;flex-direction:column;gap:10px}
+.chk label{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #3a3733;border-radius:10px;cursor:pointer;font-size:14px}
+.chk label span{color:var(--mut)}.chk label>span:last-child{white-space:nowrap;margin-left:10px}
+.chk input{accent-color:var(--wd);width:18px;height:18px;margin-right:10px;vertical-align:middle}
+.res{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#241c15,#161514);border-color:#3b2e22}
+.res .big{font:300 clamp(44px,5vw,64px)/1 'Bricolage Grotesque';margin:10px 0 6px}
+.res .sub{color:var(--mut);font-size:14px}
+.res ul{list-style:none;padding:0;margin:24px 0;border-top:1px solid #3b2e22}
+.res li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #3b2e22;font-size:14px;color:#d9d1c6}
+.res .note{font-size:12px;color:#857c71;margin-top:14px}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#4a3a2b}
+.card .im{aspect-ratio:4/3;background:center/cover no-repeat;transition:transform .6s}
+.card:hover .im{transform:scale(1.04)}
+.card .tx{padding:20px 22px}
+.card h3{font-size:24px}
+.card .meta{display:flex;gap:14px;color:var(--mut);font-size:13px;margin:6px 0 12px}
+.card .pr{font-size:15px}.card .pr b{color:var(--wd);font-weight:500}
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:14px}
+form label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+input[type=text],input[type=tel],select,textarea{font:inherit;padding:12px 14px;border:1px solid #3a3733;border-radius:8px;background:#121212;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--wd);outline-offset:1px}
+.ok{display:none;padding:14px;background:#1f2a1d;border-radius:8px;font-size:14px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:#7a736a;font-size:13px}
+@media(max-width:860px){.links{display:none}.proc{grid-template-columns:minmax(0,1fr);gap:0}.proc:before,.proc .bar{display:none}.step{padding:0 0 26px 34px}.step:before{top:4px}.calc,.cta{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.film{height:600vh}.stat{right:16px;top:22%;transform:none}section.blk{padding:84px 0}}
+@media(prefers-reduced-motion:reduce){.cap,.cue i,.card,.card .im{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top"><i></i>Šiaurės namai</a><div class="links"><a href="#procesas">Procesas</a><a href="#kaina">Kaina</a><a href="#projektai">Projektai</a></div><a class="btn" href="#kontaktai">Gauti pasiūlymą</a></div></nav>
+
+<section class="film" id="top" aria-label="Namo pristatymas">
+<div class="stage">
+<canvas id="cv"></canvas><div class="shade"></div>
+<div class="cap on" data-a="0" data-b=".12"><div class="wrap"><span class="k">Karkasiniai namai iki raktų</span><h1>Jūsų namas. Per 6 mėnesius.</h1><p>Suprojektuojame, gauname leidimus ir pastatome. Jums lieka tik įsikelti.</p><div class="cue"><i></i><span id="cuet">Kraunama…</span></div></div></div>
+<div class="cap" data-a=".18" data-b=".34"><div class="wrap"><span class="k">Projektas „Šilas“ · 145 m²</span><h2>Langai ten, kur vaizdas</h2><p>Kiekvieną namą pritaikome sklypui: saulės pusei, medžiams ir kaimynams.</p></div></div>
+<div class="cap" data-a=".44" data-b=".6"><div class="wrap"><span class="k">Interjeras</span><h2>Šilta iš pirmos žiemos</h2><p>A++ energinė klasė, šilumos siurblys ir rekuperacija – šildymas kainuoja kaip butas mieste.</p></div></div>
+<div class="cap" data-a=".66" data-b=".8"><div class="wrap"><span class="k">Miegamasis</span><h2>Ramybė, kurią matote pro langą</h2><p>Pusantro metro stiklo, mediena ir tyla.</p></div></div>
+<div class="cap" data-a=".86" data-b="1.01"><div class="wrap"><span class="k">Pirtis ir terasa</span><h2>Viskas viename sklype</h2><p>Pirtį, kubilą ir terasą suprojektuojame kartu su namu.</p></div></div>
+<div class="stat" id="st1" data-a=".2" data-b=".34"><b>6 mėn.</b><span>nuo pamatų iki raktų</span></div>
+<div class="stat" id="st2" data-a=".46" data-b=".6"><b>A++</b><span>energinė klasė</span></div>
+<div id="ld"><i></i></div>
+</div>
+</section>
+
+<section class="blk" id="procesas"><div class="wrap">
+<span class="eyebrow">Kaip dirbame</span>
+<h2 class="h2">Penki žingsniai iki įkurtuvių</h2>
+<p class="lead">Viena sutartis ir vienas atsakingas žmogus nuo pirmo susitikimo iki raktų.</p>
+<div class="proc" id="proc"><div class="bar" id="bar"></div>
+<div class="step"><small>1–2 sav.</small><h3>Konsultacija</h3><p>Apžiūrime sklypą, aptariame poreikius ir biudžetą.</p></div>
+<div class="step"><small>1–2 mėn.</small><h3>Projektas</h3><p>Architektas parengia projektą ir gauna statybos leidimą.</p></div>
+<div class="step"><small>2–3 sav.</small><h3>Pamatai</h3><p>Poliniai arba juostiniai pamatai pagal grunto tyrimą.</p></div>
+<div class="step"><small>2–3 mėn.</small><h3>Karkasas ir stogas</h3><p>Namas uždaromas nuo oro – darbai vyksta ir žiemą.</p></div>
+<div class="step"><small>1–2 mėn.</small><h3>Apdaila ir raktai</h3><p>Inžinerija, apdaila, sutvarkyta aplinka. Įsikeliate.</p></div>
+</div>
+</div></section>
+
+<section class="blk" id="kaina" style="padding-top:0"><div class="wrap">
+<span class="eyebrow">Skaičiuoklė</span>
+<h2 class="h2">Kiek kainuotų jūsų namas?</h2>
+<p class="lead">Pasirinkite dydį ir įrengimą – orientacinę kainą matysite iš karto.</p>
+<div class="calc">
+<div class="panel">
+<div class="row"><div class="lbl">Namo plotas<b id="aV">120 m²</b></div><input type="range" id="area" min="60" max="220" step="5" value="120" aria-label="Namo plotas"></div>
+<div class="row"><div class="lbl">Aukštai</div><div class="seg" id="fl"><button class="on" data-v="1">Vieno aukšto</button><button data-v="1.06">Dviejų aukštų</button></div></div>
+<div class="row"><div class="lbl">Įrengimas</div><div class="seg" id="fin"><button data-v="980">Karkasas</button><button data-v="1390" class="on">Dalinė apdaila</button><button data-v="1790">Iki raktų</button></div></div>
+<div class="row"><div class="lbl">Papildomai</div><div class="chk" id="ex">
+<label><span><input type="checkbox" data-v="9500" checked>Terasa 40 m²</span><span>+9 500 €</span></label>
+<label><span><input type="checkbox" data-v="14000">Pirtis su poilsio kambariu</span><span>+14 000 €</span></label>
+<label><span><input type="checkbox" data-v="11500" checked>Šilumos siurblys ir rekuperacija</span><span>+11 500 €</span></label>
+<label><span><input type="checkbox" data-v="7800">Saulės elektrinė 10 kW</span><span>+7 800 €</span></label>
+</div></div>
+</div>
+<div class="panel res" aria-live="polite">
+<div><span class="eyebrow">Orientacinė kaina</span><div class="big" id="tot">–</div><div class="sub" id="pm">–</div>
+<ul><li><span>Namas</span><span id="rH">–</span></li><li><span>Papildomai</span><span id="rE">–</span></li><li><span>Statybų trukmė</span><span id="rT">–</span></li></ul></div>
+<div><a class="btn" href="#kontaktai">Gauti tikslų pasiūlymą</a><div class="note">Demonstracinė skaičiuoklė – kainos pavyzdinės, be PVM ir sklypo paruošimo.</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="blk" id="projektai" style="padding-top:0"><div class="wrap">
+<span class="eyebrow">Projektai</span>
+<h2 class="h2">Pradėkite nuo paruošto projekto</h2>
+<p class="lead">Kiekvieną galima keisti: pridėti kambarį, perkelti langus ar pakeisti stogą.</p>
+<div class="proj">
+<div class="card" data-a="92" data-f="1390"><div class="im" style="background-image:url(sauna.webp)"></div><div class="tx"><h3>Pušis</h3><div class="meta"><span>92 m²</span><span>2 miegamieji</span><span>1 aukštas</span></div><div class="pr">nuo <b>127 900 €</b></div></div></div>
+<div class="card" data-a="120" data-f="1390"><div class="im" style="background-image:url(terrace.webp)"></div><div class="tx"><h3>Kopa</h3><div class="meta"><span>120 m²</span><span>3 miegamieji</span><span>1 aukštas</span></div><div class="pr">nuo <b>166 800 €</b></div></div></div>
+<div class="card" data-a="145" data-f="1390"><div class="im" style="background-image:url(exterior.webp)"></div><div class="tx"><h3>Šilas</h3><div class="meta"><span>145 m²</span><span>3 miegamieji</span><span>pirtis</span></div><div class="pr">nuo <b>201 600 €</b></div></div></div>
+</div>
+</div></section>
+
+<section class="blk" id="kontaktai" style="padding-top:0"><div class="wrap cta">
+<div><span class="eyebrow">Pasiūlymas</span><h2 class="h2">Papasakokite apie savo sklypą</h2><p class="lead">Per dvi darbo dienas atsiųsime preliminarų pasiūlymą ir pasiūlysime laiką susitikti sklype.</p></div>
+<form id="f" novalidate>
+<label>Vardas<input type="text" name="n" required autocomplete="name"></label>
+<label>Telefonas<input type="tel" name="t" required autocomplete="tel"></label>
+<label>Sklypo vieta<input type="text" placeholder="pvz. Vilniaus r., Riešė"></label>
+<label>Dominantis projektas<select id="pSel"><option>Dar nežinau</option><option>Pušis · 92 m²</option><option>Kopa · 120 m²</option><option>Šilas · 145 m²</option><option>Individualus projektas</option></select></label>
+<button class="btn" type="submit">Gauti pasiūlymą</button>
+<div class="ok" id="ok" role="status">Ačiū! Tai demonstracinis puslapis, todėl užklausa niekur neišsiųsta.</div>
+</form>
+</div></section>
+
+<footer><div class="wrap">„Šiaurės namai“ – demonstracinis puslapis. Įmonė, kainos ir projektai išgalvoti, vaizdai sukurti DI.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+try{history.scrollRestoration='manual'}catch(e){}
+if(!location.hash)scrollTo(0,0);
+/* film */
+const NV=121,DIR=innerWidth<900?'m/':'f/',cv=$('cv'),cx=cv.getContext('2d'),film=document.querySelector('.film');
+const vid=new Array(NV),st={};let p=0,raf=0,nd=0;
+const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+const load=(src,cb)=>{const im=new Image();im.decoding='async';const d=()=>{im.ok=true;cb&&cb()};im.onload=()=>im.decode?im.decode().then(d,d):d();im.onerror=()=>cb&&cb();im.src=src;return im};
+const poster=load('exterior.webp',req);
+['living','bedroom','terrace'].forEach(k=>st[k]=load(k+'.webp',req));
+const prog=()=>{nd++;$('ld').style.setProperty('--r',nd/NV);if(nd>=NV*.5)$('cuet').textContent='Skrolinkite žemyn';if(nd>=NV)$('ld').classList.add('done')};
+const order=[];[8,4,2,1].forEach(s=>{for(let i=0;i<NV;i+=s)if(!order.includes(i))order.push(i)});
+let qi=0;const pump=()=>{if(qi>=order.length)return;const i=order[qi++];vid[i]=load(DIR+String(i+1).padStart(3,'0')+'.webp',()=>{prog();req();pump()})};
+for(let k=0;k<8;k++)pump();
+const nearV=i=>{for(let k=0;k<NV;k++){if(vid[i-k]&&vid[i-k].ok)return vid[i-k];if(vid[i+k]&&vid[i+k].ok)return vid[i+k]}return poster.ok?poster:null};
+const SEG=[{k:'v',a:0,b:.4},{k:'living',a:.4,b:.62,z:[1.02,1.15],x:[0,-.03]},{k:'bedroom',a:.62,b:.82,z:[1.03,1.14],x:[.02,-.02]},{k:'terrace',a:.82,b:1,z:[1.02,1.12],x:[-.03,.01]}];
+const FADE=.04,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const cover=(im,s,ox,a)=>{const W=cv.width,H=cv.height,b=Math.max(W/im.naturalWidth,H/im.naturalHeight)*s,w=im.naturalWidth*b,h=im.naturalHeight*b;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2,w,h);cx.globalAlpha=1};
+const paint=(s,t,a)=>{if(s.k==='v'){const im=nearV(Math.round(t*(NV-1)));if(im)cover(im,1,0,a);return}const im=st[s.k];if(!im||!im.ok)return;const e=ease(t);cover(im,s.z[0]+(s.z[1]-s.z[0])*e,s.x[0]+(s.x[1]-s.x[0])*e,a)};
+const draw=()=>{cx.imageSmoothingQuality='high';cx.fillStyle='#0c0c0c';cx.fillRect(0,0,cv.width,cv.height);let i=SEG.findIndex(s=>p>=s.a&&p<s.b);if(i<0)i=SEG.length-1;const s=SEG[i];paint(s,Math.min(1,(p-s.a)/(s.b-s.a)),1);if(i<SEG.length-1&&p>s.b-FADE)paint(SEG[i+1],0,(p-(s.b-FADE))/FADE)};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw()};
+const caps=[...document.querySelectorAll('.cap,.stat')],steps=[...document.querySelectorAll('.step')],proc=$('proc');
+const onScroll=()=>{const tot=film.offsetHeight-innerHeight;p=Math.min(1,Math.max(0,-film.getBoundingClientRect().top/tot));req();
+ caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+ $('nav').classList.toggle('solid',scrollY>film.offsetHeight-innerHeight-10);
+ const r=proc.getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(innerHeight*.6)));$('bar').style.width=q*100+'%';
+ steps.forEach((s,i)=>s.classList.toggle('on',q>=i/steps.length+.02||(innerWidth<860&&s.getBoundingClientRect().top<innerHeight*.8)))};
+addEventListener('scroll',onScroll,{passive:true});new ResizeObserver(size).observe(cv);size();onScroll();
+/* calc */
+const fmt=n=>Math.round(n/100)*100;const eur=n=>fmt(n).toLocaleString('lt-LT').replace(/ /g,' ')+' €';
+const segVal=id=>+document.querySelector('#'+id+' .on').dataset.v;
+const calc=()=>{const a=+$('area').value;$('aV').textContent=a+' m²';const house=a*segVal('fin')*segVal('fl');let ex=0;document.querySelectorAll('#ex input:checked').forEach(c=>ex+=+c.dataset.v);
+ const t=house+ex;$('tot').textContent=eur(t);$('rH').textContent=eur(house);$('rE').textContent=ex?eur(ex):'–';
+ const m=Math.round(t*.85*(0.0045/(1-Math.pow(1.0045,-360))));$('pm').textContent='≈ '+m.toLocaleString('lt-LT').replace(/ /g,' ')+' €/mėn. su 15 % pradiniu įnašu*';
+ const mo=Math.round(4+a/60+(segVal('fin')>1500?1:0));$('rT').textContent=mo+'–'+(mo+1)+' mėn.'};
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()}));
+$('area').addEventListener('input',calc);document.querySelectorAll('#ex input').forEach(c=>c.addEventListener('change',calc));calc();
+/* projects -> calc */
+document.querySelectorAll('.card').forEach((c,i)=>c.addEventListener('click',()=>{$('area').value=c.dataset.a;calc();$('pSel').selectedIndex=i+1;document.getElementById('kaina').scrollIntoView({behavior:'smooth'})}));
+/* form */
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.t.value.trim()){(f.n.value.trim()?f.t:f.n).focus();return}$('ok').style.display='block'});
+</script>
+</body>
+</html>
