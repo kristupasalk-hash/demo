@@ -101,12 +101,14 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:#7a736a;font-s
 <div class="stage">
 <canvas id="cv"></canvas><div class="shade"></div>
 <div class="cap on" data-a="0" data-b=".12"><div class="wrap"><span class="k">Karkasiniai namai iki raktų</span><h1>Jūsų namas. Per 6 mėnesius.</h1><p>Suprojektuojame, gauname leidimus ir pastatome. Jums lieka tik įsikelti.</p><div class="cue"><i></i><span id="cuet">Kraunama…</span></div></div></div>
-<div class="cap" data-a=".18" data-b=".34"><div class="wrap"><span class="k">Projektas „Šilas“ · 145 m²</span><h2>Langai ten, kur vaizdas</h2><p>Kiekvieną namą pritaikome sklypui: saulės pusei, medžiams ir kaimynams.</p></div></div>
-<div class="cap" data-a=".44" data-b=".6"><div class="wrap"><span class="k">Interjeras</span><h2>Šilta iš pirmos žiemos</h2><p>A++ energinė klasė, šilumos siurblys ir rekuperacija – šildymas kainuoja kaip butas mieste.</p></div></div>
-<div class="cap" data-a=".66" data-b=".8"><div class="wrap"><span class="k">Miegamasis</span><h2>Ramybė, kurią matote pro langą</h2><p>Pusantro metro stiklo, mediena ir tyla.</p></div></div>
-<div class="cap" data-a=".86" data-b="1.01"><div class="wrap"><span class="k">Pirtis ir terasa</span><h2>Viskas viename sklype</h2><p>Pirtį, kubilą ir terasą suprojektuojame kartu su namu.</p></div></div>
-<div class="stat" id="st1" data-a=".2" data-b=".34"><b>6 mėn.</b><span>nuo pamatų iki raktų</span></div>
-<div class="stat" id="st2" data-a=".46" data-b=".6"><b>A++</b><span>energinė klasė</span></div>
+<div class="cap" data-a=".17" data-b=".29"><div class="wrap"><span class="k">Projektas „Šilas“ · 145 m²</span><h2>Langai ten, kur vaizdas</h2><p>Kiekvieną namą pritaikome sklypui: saulės pusei, medžiams ir kaimynams.</p></div></div>
+<div class="cap" data-a=".32" data-b=".43"><div class="wrap"><span class="k">Statyba</span><h2>Karkasas – per tris savaites</h2><p>Sienos ir stogas paruošiami iš anksto, todėl namas uždaromas nuo oro dar prieš žiemą.</p></div></div>
+<div class="cap" data-a=".47" data-b=".58"><div class="wrap"><span class="k">Svetainė</span><h2>Šilta iš pirmos žiemos</h2><p>A++ energinė klasė, šilumos siurblys ir rekuperacija – šildymas kainuoja kaip butas mieste.</p></div></div>
+<div class="cap" data-a=".62" data-b=".71"><div class="wrap"><span class="k">Virtuvė</span><h2>Erdvė visai šeimai</h2><p>Virtuvė, valgomasis ir išėjimas į sodą – viena šviesi erdvė.</p></div></div>
+<div class="cap" data-a=".75" data-b=".84"><div class="wrap"><span class="k">Miegamasis</span><h2>Ramybė pro langą</h2><p>Didelis stiklas, mediena ir tyla.</p></div></div>
+<div class="cap" data-a=".89" data-b="1.01"><div class="wrap"><span class="k">Terasa</span><h2>Vakarai lauke</h2><p>Terasą, pirtį ir kubilą suprojektuojame kartu su namu.</p></div></div>
+<div class="stat" id="st1" data-a=".33" data-b=".43"><b>6 mėn.</b><span>nuo pamatų iki raktų</span></div>
+<div class="stat" id="st2" data-a=".48" data-b=".58"><b>A++</b><span>energinė klasė</span></div>
 <div id="ld"><i></i></div>
 </div>
 </section>
@@ -153,7 +155,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:#7a736a;font-s
 <h2 class="h2">Pradėkite nuo paruošto projekto</h2>
 <p class="lead">Kiekvieną galima keisti: pridėti kambarį, perkelti langus ar pakeisti stogą.</p>
 <div class="proj">
-<div class="card" data-a="92" data-f="1390"><div class="im" style="background-image:url(sauna.webp)"></div><div class="tx"><h3>Pušis</h3><div class="meta"><span>92 m²</span><span>2 miegamieji</span><span>1 aukštas</span></div><div class="pr">nuo <b>127 900 €</b></div></div></div>
+<div class="card" data-a="92" data-f="1390"><div class="im" style="background-image:url(aerial.webp)"></div><div class="tx"><h3>Pušis</h3><div class="meta"><span>92 m²</span><span>2 miegamieji</span><span>1 aukštas</span></div><div class="pr">nuo <b>127 900 €</b></div></div></div>
 <div class="card" data-a="120" data-f="1390"><div class="im" style="background-image:url(terrace.webp)"></div><div class="tx"><h3>Kopa</h3><div class="meta"><span>120 m²</span><span>3 miegamieji</span><span>1 aukštas</span></div><div class="pr">nuo <b>166 800 €</b></div></div></div>
 <div class="card" data-a="145" data-f="1390"><div class="im" style="background-image:url(exterior.webp)"></div><div class="tx"><h3>Šilas</h3><div class="meta"><span>145 m²</span><span>3 miegamieji</span><span>pirtis</span></div><div class="pr">nuo <b>201 600 €</b></div></div></div>
 </div>
@@ -178,21 +180,23 @@ const $=id=>document.getElementById(id);
 try{history.scrollRestoration='manual'}catch(e){}
 if(!location.hash)scrollTo(0,0);
 /* film */
-const NV=121,DIR=innerWidth<900?'m/':'f/',cv=$('cv'),cx=cv.getContext('2d'),film=document.querySelector('.film');
-const vid=new Array(NV),st={};let p=0,raf=0,nd=0;
+const K=['aerial','exterior','frame','living','kitchen','bedroom','terrace'],cv=$('cv'),cx=cv.getContext('2d'),film=document.querySelector('.film');
+const st={};let p=0,raf=0,nd=0;
 const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 const load=(src,cb)=>{const im=new Image();im.decoding='async';const d=()=>{im.ok=true;cb&&cb()};im.onload=()=>im.decode?im.decode().then(d,d):d();im.onerror=()=>cb&&cb();im.src=src;return im};
-const poster=load('exterior.webp',req);
-['living','bedroom','terrace'].forEach(k=>st[k]=load(k+'.webp',req));
-const prog=()=>{nd++;$('ld').style.setProperty('--r',nd/NV);if(nd>=NV*.5)$('cuet').textContent='Skrolinkite žemyn';if(nd>=NV)$('ld').classList.add('done')};
-const order=[];[8,4,2,1].forEach(s=>{for(let i=0;i<NV;i+=s)if(!order.includes(i))order.push(i)});
-let qi=0;const pump=()=>{if(qi>=order.length)return;const i=order[qi++];vid[i]=load(DIR+String(i+1).padStart(3,'0')+'.webp',()=>{prog();req();pump()})};
-for(let k=0;k<8;k++)pump();
-const nearV=i=>{for(let k=0;k<NV;k++){if(vid[i-k]&&vid[i-k].ok)return vid[i-k];if(vid[i+k]&&vid[i+k].ok)return vid[i+k]}return poster.ok?poster:null};
-const SEG=[{k:'v',a:0,b:.4},{k:'living',a:.4,b:.62,z:[1.02,1.15],x:[0,-.03]},{k:'bedroom',a:.62,b:.82,z:[1.03,1.14],x:[.02,-.02]},{k:'terrace',a:.82,b:1,z:[1.02,1.12],x:[-.03,.01]}];
+const prog=()=>{nd++;$('ld').style.setProperty('--r',nd/K.length);if(nd>=2)$('cuet').textContent='Skrolinkite žemyn';if(nd>=K.length)$('ld').classList.add('done')};
+K.forEach(k=>st[k]=load(k+'.webp',()=>{prog();req()}));
+const SEG=[
+ {k:'aerial',a:0,b:.15,z:[1.0,1.45],x:[0,.02],y:[0,.06]},
+ {k:'exterior',a:.15,b:.3,z:[1.02,1.14],x:[0,-.03],y:[0,0]},
+ {k:'frame',a:.3,b:.45,z:[1.12,1.0],x:[.02,0],y:[0,0]},
+ {k:'living',a:.45,b:.6,z:[1.02,1.15],x:[0,-.03],y:[0,0]},
+ {k:'kitchen',a:.6,b:.73,z:[1.03,1.13],x:[.02,-.01],y:[0,0]},
+ {k:'bedroom',a:.73,b:.86,z:[1.02,1.14],x:[-.02,.02],y:[0,0]},
+ {k:'terrace',a:.86,b:1,z:[1.02,1.12],x:[-.03,.01],y:[0,0]}];
 const FADE=.04,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-const cover=(im,s,ox,a)=>{const W=cv.width,H=cv.height,b=Math.max(W/im.naturalWidth,H/im.naturalHeight)*s,w=im.naturalWidth*b,h=im.naturalHeight*b;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2,w,h);cx.globalAlpha=1};
-const paint=(s,t,a)=>{if(s.k==='v'){const im=nearV(Math.round(t*(NV-1)));if(im)cover(im,1,0,a);return}const im=st[s.k];if(!im||!im.ok)return;const e=ease(t);cover(im,s.z[0]+(s.z[1]-s.z[0])*e,s.x[0]+(s.x[1]-s.x[0])*e,a)};
+const cover=(im,s,ox,oy,a)=>{const W=cv.width,H=cv.height,b=Math.max(W/im.naturalWidth,H/im.naturalHeight)*s,w=im.naturalWidth*b,h=im.naturalHeight*b;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2+ox*W,(H-h)/2+oy*H,w,h);cx.globalAlpha=1};
+const paint=(s,t,a)=>{const im=st[s.k];if(!im||!im.ok)return;const e=ease(t),L=(r)=>r[0]+(r[1]-r[0])*e;cover(im,L(s.z),L(s.x),L(s.y),a)};
 const draw=()=>{cx.imageSmoothingQuality='high';cx.fillStyle='#0c0c0c';cx.fillRect(0,0,cv.width,cv.height);let i=SEG.findIndex(s=>p>=s.a&&p<s.b);if(i<0)i=SEG.length-1;const s=SEG[i];paint(s,Math.min(1,(p-s.a)/(s.b-s.a)),1);if(i<SEG.length-1&&p>s.b-FADE)paint(SEG[i+1],0,(p-(s.b-FADE))/FADE)};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;draw()};
 const caps=[...document.querySelectorAll('.cap,.stat')],steps=[...document.querySelectorAll('.step')],proc=$('proc');
