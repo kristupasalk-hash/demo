@@ -200,13 +200,13 @@ try{history.scrollRestoration='manual'}catch(e){}
 if(!location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0))}
 const N=378,cv=$('cv'),cx=cv.getContext('2d'),imgs=new Array(N),film=document.querySelector('.film');
 let cur=-1,want=0,loaded=0;
-const src=i=>'f/'+String(i+1).padStart(3,'0')+'.webp';
+const DIR=innerWidth<900?'m/':'f/';const src=i=>DIR+String(i+1).padStart(3,'0')+'.webp';
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cur=-1;draw()};
 const near=i=>{for(let k=0;k<N;k++){if(imgs[i-k]&&imgs[i-k].ok)return imgs[i-k];if(imgs[i+k]&&imgs[i+k].ok)return imgs[i+k]}return null};
 const draw=()=>{const im=near(want);if(!im)return;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cur=want};
 const order=[];[8,4,2,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i)});
-let qi=0;const pump=()=>{if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;loaded++;if(Math.abs(i-want)<9)draw();$('load').textContent=loaded<N?`Kraunama ${Math.round(loaded/N*100)} %`:'';if(loaded>=N)$('load').style.display='none';pump()};im.onerror=pump;im.src=src(i);imgs[i]=im};
-for(let k=0;k<6;k++)pump();
+let qi=0;const pump=()=>{if(qi>=order.length)return;const i=order[qi++];const im=new Image();im.decoding='async';im.onload=()=>(im.decode?im.decode().catch(()=>0):Promise.resolve()).then(()=>{im.ok=true;loaded++;if(Math.abs(i-want)<9)draw();$('load').textContent=loaded<N?`Kraunama ${Math.round(loaded/N*100)} %`:'';if(loaded>=N)$('load').style.display='none';pump()});im.onerror=pump;im.src=src(i);imgs[i]=im};
+for(let k=0;k<8;k++)pump();
 const caps=[...document.querySelectorAll('.cap')],chb=[...document.querySelectorAll('#chap button')];
 const prog=()=>{const r=film.getBoundingClientRect(),tot=film.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/tot))};
 const onScroll=()=>{const p=prog();want=Math.round(p*(N-1));if(want!==cur)requestAnimationFrame(draw);
